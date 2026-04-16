@@ -1,0 +1,573 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2992605C-93DF-448E-AD5D-4A54D8AC0E50}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Persistence</RootNamespace>
+    <AssemblyName>Persistence</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Program Files (x86)\Open XML SDK\V2.5\lib\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="Epicor.Ice.Version">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Epicor.Ice.Version.dll</HintPath>
+    </Reference>
+    <Reference Include="Epicor.ServiceModel">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Epicor.ServiceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ABCCode">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ABCCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ContainerClass">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ContainerClass.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ContainerTracking">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ContainerTracking.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.CustBillTo">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.CustBillTo.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.DropShip">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.DropShip.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.DropShipDtlSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.DropShipDtlSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ECORevSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ECORevSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.EngWorkBench">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.EngWorkBench.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.InvTransfer">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.InvTransfer.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.JobClosing">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.JobClosing.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.JobEntry">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.JobEntry.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.MfgPart">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.MfgPart.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.MiscChrg">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.MiscChrg.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.MiscShip">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.MiscShip.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.MiscShipToSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.MiscShipToSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.OrderDtlSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.OrderDtlSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.OrderRelSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.OrderRelSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.Part">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.Part.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PartBinSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PartBinSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PartClass">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PartClass.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PartOnHandWhse">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PartOnHandWhse.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PartRevSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PartRevSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PartTran">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PartTran.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PartTranHist">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PartTranHist.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PartWhseSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PartWhseSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PO">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PO.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PriceGroup">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PriceGroup.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PriceListInquiry">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PriceListInquiry.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PriceLst">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PriceLst.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PriceLstGroups">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PriceLstGroups.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PriceLstHed">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PriceLstHed.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.PriceLstParts">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.PriceLstParts.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ProdCal">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ProdCal.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ProdGrup">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ProdGrup.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.QMarkUp">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.QMarkUp.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.Quote">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.Quote.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.QuoteAdt">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.QuoteAdt.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.QuoteAnalysisExp">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.QuoteAnalysisExp.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.QuoteAsm">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.QuoteAsm.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.QuoteAsmSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.QuoteAsmSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.QuoteDtlSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.QuoteDtlSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.Reason">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.Reason.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.Receipt">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.Receipt.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ReceiptsfromMfg">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ReceiptsfromMfg.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.SalesOrder">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.SalesOrder.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.SalesOrdHedDtl">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.SalesOrdHedDtl.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.SchedPri">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.SchedPri.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ScheduleEngine">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ScheduleEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.SchedulingBoard">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.SchedulingBoard.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.SerialNo">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.SerialNo.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ShipDtlSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ShipDtlSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ShipTo">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ShipTo.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.ShipVia">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.ShipVia.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.SupplierPart">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.SupplierPart.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.Terms">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.Terms.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.UOM">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.UOM.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.UOMClass">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.UOMClass.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.Vendor">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.Vendor.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.VendPart">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.VendPart.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.Warehse">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.Warehse.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Adapters.WhseBin">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Adapters.WhseBin.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Common.ContractInterfaces">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Common.ContractInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ABCCode">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ABCCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ContainerClass">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ContainerClass.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ContainerTracking">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ContainerTracking.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.CustBillTo">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.CustBillTo.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Customer">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Customer.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.CustShip">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.CustShip.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.DropShip">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.DropShip.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.DropShipDtlSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.DropShipDtlSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ECOOprSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ECOOprSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ECORevSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ECORevSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.EmpBasic">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.EmpBasic.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.EngWorkBench">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.EngWorkBench.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.InvTransfer">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.InvTransfer.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.JobClosing">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.JobClosing.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.JobEntry">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.JobEntry.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Labor">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Labor.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.LaborDtl">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.LaborDtl.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.MfgPart">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.MfgPart.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.MiscChrg">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.MiscChrg.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.MiscShip">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.MiscShip.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.MiscShipToSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.MiscShipToSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.OrderDtlSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.OrderDtlSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.OrderRelSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.OrderRelSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Part">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Part.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PartBinSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PartBinSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PartClass">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PartClass.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PartOnHandWhse">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PartOnHandWhse.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PartRevSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PartRevSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PartTran">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PartTran.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PartTranHist">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PartTranHist.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PartWhseSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PartWhseSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PO">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PO.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PriceGroup">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PriceGroup.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PriceListInquiry">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PriceListInquiry.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PriceLst">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PriceLst.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PriceLstGroups">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PriceLstGroups.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PriceLstHed">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PriceLstHed.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.PriceLstParts">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.PriceLstParts.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ProdCal">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ProdCal.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ProdGrup">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ProdGrup.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.QMarkUp">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.QMarkUp.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Quote">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Quote.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.QuoteAdt">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.QuoteAdt.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.QuoteAnalysisExp">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.QuoteAnalysisExp.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.QuoteAsm">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.QuoteAsm.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.QuoteAsmSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.QuoteAsmSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.QuoteDtlSearch">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.QuoteDtlSearch.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Reason">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Reason.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.SalesOrder">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.SalesOrder.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.SalesOrdHedDtl">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.SalesOrdHedDtl.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.SalesTax">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.SalesTax.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.SchedPri">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.SchedPri.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ScheduleEngine">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ScheduleEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.SchedulingBoard">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.SchedulingBoard.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.SerialNo">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.SerialNo.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ShipTo">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ShipTo.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.ShipVia">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.ShipVia.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.SupplierPart">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.SupplierPart.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Terms">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Terms.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.UOM">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.UOM.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.UOMClass">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.UOMClass.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.UserFile">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.UserFile.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Vendor">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Vendor.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.VendPart">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.VendPart.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.Warehse">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.Warehse.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.BO.WhseBin">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.BO.WhseBin.dll</HintPath>
+    </Reference>
+    <Reference Include="Erp.Contracts.Rpt.POForm">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Erp.Contracts.Rpt.POForm.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Adapters.DynamicQuery">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Adapters.DynamicQuery.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Adapters.DynamicReport">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Adapters.DynamicReport.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Adapters.ReportMonitor">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Adapters.ReportMonitor.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Adapters.SysAgent">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Adapters.SysAgent.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Contracts.BO.DynamicQuery">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Contracts.BO.DynamicQuery.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Contracts.BO.DynamicReport">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Contracts.BO.DynamicReport.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Contracts.BO.ReportMonitor">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Contracts.BO.ReportMonitor.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Contracts.Lib.ClientCache">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Contracts.Lib.ClientCache.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Contracts.Rpt.BAQReport">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Contracts.Rpt.BAQReport.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Core.Session">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Core.Session.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Lib.BAQ.Shared">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Lib.BAQ.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Lib.EpiClientLib">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Lib.EpiClientLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Lib.EpiReportLib">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Lib.EpiReportLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.Lib.SharedUtilities">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.Lib.SharedUtilities.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.UI.EpiUIFunctionLib">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.UI.EpiUIFunctionLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.UI.ReportEntry">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.UI.ReportEntry.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.UI.RptDataDefEntry">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.UI.RptDataDefEntry.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.UIRpt.BAQReport">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.UIRpt.BAQReport.dll</HintPath>
+    </Reference>
+    <Reference Include="Ice.UIRpt.DynamicCriteriaReport">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\Ice.UIRpt.DynamicCriteriaReport.dll</HintPath>
+    </Reference>
+    <Reference Include="IceShell">
+      <HintPath>C:\Epicor\ERP11.2.400\Client\IceShell.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BAQConstants.cs" />
+    <Compile Include="BOMSupport.cs" />
+    <Compile Include="CompanyConfiguration.cs" />
+    <Compile Include="ExcelHelper.cs" />
+    <Compile Include="HSAnalyzePartShortages.cs" />
+    <Compile Include="HSAudit.cs" />
+    <Compile Include="HSDemandForPartFromJob.cs" />
+    <Compile Include="HSDemandForPartFromOrder.cs" />
+    <Compile Include="HSDemandForPartsFromRequisition.cs" />
+    <Compile Include="HSDemandForPartsInTime.cs" />
+    <Compile Include="HSCredentialStore.cs" />
+    <Compile Include="HSEmailHelper.cs" />
+    <Compile Include="HSGLAccount.cs" />
+    <Compile Include="HSGLAccountCategory.cs" />
+    <Compile Include="HSGLControl.cs" />
+    <Compile Include="HSGLSegment.cs" />
+    <Compile Include="HSInventoryAdjustment.cs" />
+    <Compile Include="HSInventoryAge.cs" />
+    <Compile Include="HSJobEstimateValidation.cs" />
+    <Compile Include="HSMfgToStockTransaction.cs" />
+    <Compile Include="HSOpenJob.cs" />
+    <Compile Include="HSOperation.cs" />
+    <Compile Include="HSPartCostHistory.cs" />
+    <Compile Include="HSPartData.cs" />
+    <Compile Include="HSPartInfoTimeLine.cs" />
+    <Compile Include="HSPartsOnHand.cs" />
+    <Compile Include="HSPOReceipt.cs" />
+    <Compile Include="HSPositivePay.cs" />
+    <Compile Include="HSPOSuggestion.cs" />
+    <Compile Include="HSPurchaseOrder.cs" />
+    <Compile Include="HSQuote.cs" />
+    <Compile Include="HSReceiptInTime.cs" />
+    <Compile Include="HSResource.cs" />
+    <Compile Include="HSResourceGroup.cs" />
+    <Compile Include="HSSerialNumbersInInventory.cs" />
+    <Compile Include="HSSourceForPartFromPO.cs" />
+    <Compile Include="HSUser.cs" />
+    <Compile Include="HSValidatePurchasedPart.cs" />
+    <Compile Include="HSXFileAttach.cs" />
+    <Compile Include="JobEstVsActualCostsQty.cs" />
+    <Compile Include="JobMaterial.cs" />
+    <Compile Include="JobOperation.cs" />
+    <Compile Include="JobOpsEstVsActualCosts.cs" />
+    <Compile Include="MfgPart.cs" />
+    <Compile Include="PartMaterial.cs" />
+    <Compile Include="PartOperation.cs" />
+    <Compile Include="PartTimeDomainInfo.cs" />
+    <Compile Include="PODetailHistory.cs" />
+    <Compile Include="ProductionCalendar.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PurchasedPartsConsumed.cs" />
+    <Compile Include="SalesOrderGroup.cs" />
+    <Compile Include="SOBacklog.cs" />
+    <Compile Include="SOBacklogForPartAnalysis.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SpreadsheetSupport\SpreadsheetSupport.csproj">
+      <Project>{19a3d596-2cf2-453f-88ae-b965c1d94f64}</Project>
+      <Name>SpreadsheetSupport</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>copy /Y $(TargetDir)*.dll C:\Epicor\Spincraft\DeployedSolutions\</PostBuildEvent>
+  </PropertyGroup>
+</Project>

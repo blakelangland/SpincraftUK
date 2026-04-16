@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Persistence", "Persistence\Persistence.csproj", "{2992605C-93DF-448E-AD5D-4A54D8AC0E50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpreadsheetSupport", "SpreadsheetSupport\SpreadsheetSupport.csproj", "{19A3D596-2CF2-453F-88AE-B965C1D94F64}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeekdayWork", "WeekdayWork\WeekdayWork.csproj", "{DCA9A1BD-C765-4E3A-8E0E-E76917FF4856}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EpicorIntegrationService", "EpicorIntegrationService\EpicorIntegrationService.csproj", "{372694CD-7001-4EAF-8212-D11EA6A41F71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeekendWork", "WeekendWork\WeekendWork.csproj", "{3D9257BA-6462-44FB-AEB2-63F016C3C914}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CredentialManager", "CredentialManager\CredentialManager.csproj", "{D5E6F7A8-B9C0-4D1E-8F2A-3B4C5D6E7F80}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2992605C-93DF-448E-AD5D-4A54D8AC0E50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2992605C-93DF-448E-AD5D-4A54D8AC0E50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2992605C-93DF-448E-AD5D-4A54D8AC0E50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2992605C-93DF-448E-AD5D-4A54D8AC0E50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{19A3D596-2CF2-453F-88AE-B965C1D94F64}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19A3D596-2CF2-453F-88AE-B965C1D94F64}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19A3D596-2CF2-453F-88AE-B965C1D94F64}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19A3D596-2CF2-453F-88AE-B965C1D94F64}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCA9A1BD-C765-4E3A-8E0E-E76917FF4856}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCA9A1BD-C765-4E3A-8E0E-E76917FF4856}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCA9A1BD-C765-4E3A-8E0E-E76917FF4856}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCA9A1BD-C765-4E3A-8E0E-E76917FF4856}.Release|Any CPU.Build.0 = Release|Any CPU
+		{372694CD-7001-4EAF-8212-D11EA6A41F71}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{372694CD-7001-4EAF-8212-D11EA6A41F71}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{372694CD-7001-4EAF-8212-D11EA6A41F71}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{372694CD-7001-4EAF-8212-D11EA6A41F71}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D9257BA-6462-44FB-AEB2-63F016C3C914}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D9257BA-6462-44FB-AEB2-63F016C3C914}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D9257BA-6462-44FB-AEB2-63F016C3C914}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D9257BA-6462-44FB-AEB2-63F016C3C914}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5E6F7A8-B9C0-4D1E-8F2A-3B4C5D6E7F80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5E6F7A8-B9C0-4D1E-8F2A-3B4C5D6E7F80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5E6F7A8-B9C0-4D1E-8F2A-3B4C5D6E7F80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5E6F7A8-B9C0-4D1E-8F2A-3B4C5D6E7F80}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B99746C5-C7B2-4B6B-A0D8-0D1DAE22B7B6}
+	EndGlobalSection
+EndGlobal
